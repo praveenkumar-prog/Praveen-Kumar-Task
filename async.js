@@ -1,21 +1,28 @@
-async function placeOrder(cart) {
-    try {
-        try {
-            orderId = await createOrder(cart);
-          } catch (err) {
-            console.log("Create order failed:", err);
-          }
-  
-      const paymentResult = await proceedtopayment(orderId);
-  
-      const summary = await ordersummarys(paymentResult);
-  
-      const walletResult = await updatewallet(summary);
-  
-      console.log(walletResult);
-    } catch (err) {
-      console.log(err);
-    }
-  }
+isHalwaThere=false;
+function waitInQueue(){
+        return new Promise((resolve,reject)=>{
+          setTimeout(()=>{
+            if(isHalwaThere){
+              resolve('Buy 1/2 kg halwa');
+            }
+            else{
+              reject('halwa finish');
+            }
 
-  placeOrder()
+          }, 1000);
+
+
+        });
+
+}
+async function buyHalwa(){
+  try{
+  let result=await waitInQueue();
+  console.log(result);
+}
+  catch(error)
+  {
+    console.log("halwa over");
+  }
+  }
+buyHalwa();
